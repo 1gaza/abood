@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار جودة الفيديو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* الإعدادات العامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #2a2a35 0%, #121212 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- تصميم الهيدر (Header) --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            flex-grow: 1;
+            text-align: center;
+            transform: translateX(-15px);
+        }
+
+        /* --- زر الرجوع --- */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .back-btn:hover {
+            background-color: #e50914;
+            border-color: #e50914;
+            box-shadow: 0 4px 10px rgba(229, 9, 20, 0.3);
+            transform: translateX(3px);
+        }
+
+        .back-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* --- مساحة المحتوى والأزرار --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .quality-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        /* --- تصميم أزرار الجودات --- */
+        .quality-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        .quality-btn:nth-child(1) { animation-delay: 0.1s; }
+        .quality-btn:nth-child(2) { animation-delay: 0.2s; }
+        .quality-btn:nth-child(3) { animation-delay: 0.3s; }
+        .quality-btn:nth-child(4) { animation-delay: 0.4s; }
+        .quality-btn:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quality-btn:hover {
+            background-color: #e50914;
+            border-color: #e50914;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
+        }
+
+        .quality-btn:active {
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- صورة الزر (أقصى اليمين) --- */
+        .btn-icon {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 6px;
+            flex-shrink: 0;
+            /* الصورة أول عنصر => تلزم أقصى اليمين في RTL */
+        }
+
+        /* --- نص الزر --- */
+        .btn-label {
+            flex: 1;
+            text-align: right;
+        }
+
+        /* الشارة الجانبية للجودة */
+        .quality-badge {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #aaaaaa;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .quality-btn:hover .quality-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        /* عنصر وهمي لضبط توازن الهيدر */
+        .spacer {
+            width: 70px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="go:Sports" class="back-btn">
+            <svg class="back-icon" viewBox="0 0 24 24">
+                <path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z"></path>
+            </svg>
+            رجوع
+        </a>
+
+        <h1 class="header-title">اختر الجودة ، إذا لم يعمل الأول جرب الثاني...</h1>
+
+        <div class="spacer"></div>
+    </header>
+
+    <main class="main-content">
+        <div class="quality-container">
+
+            <!-- ⬇️ غيّر رابط الصورة من الخاصية src في كل زر ⬇️ -->
+<a href="go:1" class="quality-btn">
+                <img class="btn-icon" src="https://www.beinsports.com/_next/image?url=%2Fimages%2Fsmart_banner_logo.png&w=128&q=75" alt="">
+                <span class="btn-label">متعدد الجودات (موصى به) ⚡😍</span>
+                <span class="quality-badge">متعدد</span>
+            </a>
+
+<a href="go:B4" class="quality-btn">
+                <img class="btn-icon" src="https://www.beinsports.com/_next/image?url=%2Fimages%2Fsmart_banner_logo.png&w=128&q=75" alt="">
+                <span class="btn-label">للإنترنت القوي جداً</span>
+                <span class="quality-badge">1080</span>
+            </a>
+
+            <a href="go:7204" class="quality-btn">
+                <img class="btn-icon" src="https://www.beinsports.com/_next/image?url=%2Fimages%2Fsmart_banner_logo.png&w=128&q=75" alt="">
+                <span class="btn-label">للإنترنت القوي</span>
+                <span class="quality-badge">720</span>
+            </a>
+
+<a href="go:b3604" class="quality-btn">
+                <img class="btn-icon" src="https://www.beinsports.com/_next/image?url=%2Fimages%2Fsmart_banner_logo.png&w=128&q=75" alt="">
+                <span class="btn-label">للإنترنت المتوسط</span>
+                <span class="quality-badge">360</span>
+            </a>
+
+<a href="go:b2444" class="quality-btn">
+                <img class="btn-icon" src="https://www.beinsports.com/_next/image?url=%2Fimages%2Fsmart_banner_logo.png&w=128&q=75" alt="">
+                <span class="btn-label">للإنترنت الضعيف</span>
+                <span class="quality-badge">240</span>
+            </a>
+           
+
+        </div>
+    </main>
+
+</body>
+</html>
