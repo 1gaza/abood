@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إختيار الجودات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* تنسيق عام (Global Styles) */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        /* محتوى التطبيق الرئيسي */
+        .main-content {
+            transition: margin-right 0.3s ease;
+        }
+
+        /* شريط الرأس (Header) */
+        .app-header {
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            padding: 10px 15px;
+            background-color: rgba(30, 30, 30, 0.98); 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #e6b800; 
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e6b800; 
+            text-align: center;
+            margin: 0; 
+        }
+        
+        /* ---------------------------------------------------- */
+        /* تنسيق قائمة القنوات */
+        /* ---------------------------------------------------- */
+        .channels-list {
+            padding: 15px;
+            margin-top: 15px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 16px; 
+        }
+
+        .channel-item {
+            display: flex; 
+            flex-direction: row; 
+            align-items: center; 
+            justify-content: flex-start; 
+            text-align: right; 
+            padding: 12px 15px; 
+            background-color: rgba(30, 30, 30, 0.85);
+            color: #ffffff;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #e6b800; 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); 
+            width: 100%; 
+            box-sizing: border-box;
+            position: relative; 
+            border-radius: 10px; 
+        }
+
+        .channel-item:hover {
+            background-color: rgba(45, 45, 45, 0.95);
+            transform: scale(1.00); 
+            box-shadow: 0 0 8px rgba(230, 184, 0, 0.35); 
+        }
+
+        /* السهم في أقصى اليسار */
+        .channel-item::after {
+            content: "\f053"; 
+            font-family: "Font Awesome 5 Free"; 
+            font-weight: 900; 
+            position: absolute;
+            left: 15px; 
+            top: 50%;
+            transform: translateY(-50%); 
+            color: #e6b800; 
+            font-size: 14px; 
+        }
+        
+        /* تنسيق الصورة داخل عنصر القناة */
+        .channel-item img {
+            width: 45px; 
+            height: 45px;
+            min-width: 45px;
+            object-fit: contain;
+            border-radius: 8px; 
+            margin-bottom: 0;
+            margin-left: 15px; 
+            border: 2px solid #e6b800; 
+        }
+
+        .channel-name {
+            margin: 0;
+            font-size: 16px; 
+            font-weight: bold; 
+            line-height: 1.2;
+            color: #ffffff; 
+        }
+
+        /* ---------------------------------------------------- */
+        /* تنسيق عنوان "البث الإحتياطي" */
+        /* ---------------------------------------------------- */
+        .backup-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #e6b800; 
+            margin: 25px 0 15px 0;
+            padding: 10px;
+            border-top: 1px solid rgba(230, 184, 0, 0.3);
+            border-bottom: 1px solid rgba(230, 184, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* تنسيق حاوية الإعلان (جديد) */
+        /* ---------------------------------------------------- */
+        .ad-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 15px 20px 15px; /* مسافة فوق وتحت الإعلان */
+            padding: 10px;
+            background-color: rgba(30, 30, 30, 0.5);
+            border: 1px dashed rgba(230, 184, 0, 0.3);
+            border-radius: 8px;
+            min-height: 260px; /* لضمان عدم اهتزاز التصميم قبل تحميل الإعلان */
+            overflow: hidden;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="main-content" class="main-content">
+        <header class="app-header">
+            <div class="app-title">إختر على حسب جودة الإنترنت لديك</div>
+        </header>
+
+        <div class="channels-list">
+            
+            <a href="go:b1080" class="channel-item" data-name="قنوات beIN 4K">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="beIN 4K Icon">
+                <p class="channel-name">beIN Sports_للإنترنت القوي جداً</p>
+            </a>
+
+            <a href="go:b720" class="channel-item" data-name="قنوات beIN 4K">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="beIN 4K Icon">
+                <p class="channel-name">beIN Sports_للإنترنت القوي</p>
+            </a>
+
+            <a href="go:b360" class="channel-item" data-name="قنوات MBC">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="MBC Icon">
+                <p class="channel-name">beIN Sports_للإنترنت المتوسط</p>
+            </a>
+
+            <a href="go:b244" class="channel-item" data-name="قنوات MBC">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="MBC Icon">
+                <p class="channel-name">beIN Sports_للإنترنت الضعيف</p>
+            </a>
+            
+            
+
+            <!-- عنوان البث الإحتياطي -->
+            <div class="backup-title">البث 👇 الإحتياطي</div>
+
+            <!-- البطاقات الاحتياطية -->
+           
+
+            <a href="go:bhd" class="channel-item" data-name="قنوات beIN 4K إحتياطي">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="beIN 4K Icon">
+                <p class="channel-name">beIN Sports_إحتياطي (قوي)</p>
+            </a>
+
+            <a href="go:bsd" class="channel-item" data-name="قنوات beIN 4K إحتياطي">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="beIN 4K Icon">
+                <p class="channel-name">beIN Sports_إحتياطي (ضعيف)</p>
+            </a>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- مكان الإعلان (تحت قائمة القنوات مباشرة) -->
+        <!-- ========================================== -->
+        <div class="ad-container">
+            <!-- 
+                ضع كود الإعلان الخاص بك هنا (مثلاً كود Adsterra أو Google AdSense)
+                مثال لكود صورة تجريبي (استبدله بكود الإعلان الفعلي):
+                <a href="رابط_الاعلان"><img src="رابط_الصورة" width="300" height="250" alt="إعلان"></a>
+            -->
+            <script>
+  atOptions = {
+    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
+            
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const allLinks = document.querySelectorAll('a[href^="go:"]');
+            allLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const destination = this.getAttribute('href').substring(3); 
+                });
+            });
+        });
+    </script>
+    <script data-cfasync="false" src="https://czernik.org/14/5804570d5a1f44bf8fe197c8f811cf3a"></script>
+    
+</body>
+</html>
