@@ -5,126 +5,163 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TV عبود | واجهة تطبيق موحدة (محدّثة)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EP5MN7G5BN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-EP5MN7G5BN');
-</script>
-    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EP5MN7G5BN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EP5MN7G5BN');
+    </script>
     <style>
         /* ==================== تخصيص شريط التمرير ==================== */
         ::-webkit-scrollbar { width: 4px; height: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #D4AF37; } /* تعديل الذهبي */
-
+        
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
             background-color: #141414; /* تعديل: أسود مائل للرمادي الداكن (Netflix Dark) بدلاً من الأسود النقي */
             color: #ffffff;
-            direction: rtl; 
+            direction: rtl;
             overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s, direction 0.3s; 
+            transition: background-color 0.3s, color 0.3s, direction 0.3s;
         }
-        
         body.en { direction: ltr; }
         .main-content { transition: margin-right 0.3s ease; padding-bottom: 110px; }
 
         /* ==================== الهيدر ==================== */
         .app-header {
-            display: flex; 
-            justify-content: space-between; 
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            padding: 12px 15px; 
+            padding: 12px 15px;
             background: linear-gradient(180deg, #1a1a1a 0%, #0c0c0c 100%);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9); 
-            position: sticky; 
-            top: 0; 
-            z-index: 1000; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             border-bottom: 1.5px solid #D4AF37; /* تعديل الذهبي */
         }
-
         .app-title {
-            font-size: 22px; 
-            font-weight: 900; 
+            font-size: 22px;
+            font-weight: 900;
             color: #D4AF37; /* تعديل الذهبي */
-            flex-grow: 1; 
-            text-align: center; 
+            flex-grow: 1;
+            text-align: center;
             margin: 0 10px;
             text-shadow: 0 2px 12px rgba(212, 175, 55, 0.4); /* تعديل الذهبي */
             letter-spacing: 0.5px;
         }
         
-        .header-icons { display: flex; align-items: center; gap: 12px; }
+        /* ملاحظة: تمت إضافة هذا السطر لضمان ظهور الأبيض بشكل صحيح داخل العنوان */
+        .app-title .text-white { color: #ffffff !important; }
 
+        .header-icons { display: flex; align-items: center; gap: 12px; }
         .icon-btn {
-            background: none; border: none; cursor: pointer; padding: 2px 0; outline: none; 
-            position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px 0;
+            outline: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
         }
         .icon-btn i { font-size: 20px; margin-bottom: 4px; color: #d1d1d1; transition: color 0.3s, transform 0.2s; }
         .icon-text { font-size: 10px; color: #a0a0a0; font-weight: normal; white-space: nowrap; transition: color 0.3s; }
         .icon-btn:hover i, .icon-btn:active i { color: #D4AF37; transform: scale(1.1); } /* تعديل الذهبي */
         .icon-btn:hover .icon-text, .icon-btn:active .icon-text { color: #D4AF37; }
-
+        
         #language-toggle {
-            font-size: 11px; font-weight: bold; color: #d1d1d1; padding: 2px 6px;
-            border: 1px solid #d1d1d1; border-radius: 4px; transition: all 0.3s; margin-bottom: 2px; display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            color: #d1d1d1;
+            padding: 2px 6px;
+            border: 1px solid #d1d1d1;
+            border-radius: 4px;
+            transition: all 0.3s;
+            margin-bottom: 2px;
+            display: inline-block;
         }
         .icon-btn:hover #language-toggle, .icon-btn:active #language-toggle { color: #D4AF37; border-color: #D4AF37; } /* تعديل الذهبي */
-
+        
         .notification-badge {
-            position: absolute; top: -4px; right: -6px; background-color: #e50914; color: #ffffff;
-            font-size: 9px; font-weight: bold; width: 15px; height: 15px; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.5); z-index: 2;
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background-color: #e50914;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: bold;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            z-index: 2;
         }
         .badge-hidden { display: none !important; }
 
         /* ==================== شريط البحث ==================== */
         .search-bar-container {
-            position: fixed; top: 0; width: 100%; z-index: 2000; padding: 10px 15px; 
-            background-color: rgba(30, 30, 30, 1); box-sizing: border-box; display: none; 
-            align-items: center; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
-            border-bottom: 2px solid #D4AF37; animation: fadeInDown 0.3s ease-out; transition: background-color 0.3s;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 10px 15px;
+            background-color: rgba(30, 30, 30, 1);
+            box-sizing: border-box;
+            display: none;
+            align-items: center;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid #D4AF37;
+            animation: fadeInDown 0.3s ease-out;
+            transition: background-color 0.3s;
         }
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
+        
         .search-input {
-            flex-grow: 1; padding: 10px 15px; border: 1px solid #D4AF37; border-radius: 25px; 
-            background-color: #1a1a1a; color: #fff; font-size: 16px; outline: none; transition: all 0.3s; margin-left: 10px;
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #D4AF37;
+            border-radius: 25px;
+            background-color: #1a1a1a;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            margin-left: 10px;
         }
         body.en .search-input { margin-left: 0; margin-right: 10px; }
         .search-input:focus { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); } /* تعديل الذهبي */
         .close-search-btn { font-size: 24px; cursor: pointer; color: #D4AF37; } /* تعديل الذهبي */
 
         /* ==================== العناوين ==================== */
-        .section-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin: 20px auto 15px auto; 
-            width: 90%;
-        }
-        .section-title {
-            font-size: 19px; 
-            font-weight: 900; 
-            margin: 0; 
-            padding-bottom: 5px; 
-            text-align: right;
-        }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin: 20px auto 15px auto; width: 90%; }
+        .section-title { font-size: 19px; font-weight: 900; margin: 0; padding-bottom: 5px; text-align: right; }
         body.en .section-title { text-align: left; }
-        
         .text-white { color: #ffffff; }
         .text-gold { color: #D4AF37; } /* تعديل الذهبي */
 
         /* زر تغيير الشكل */
         .layout-toggle-btn {
-            background: transparent; border: none; cursor: pointer; outline: none;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
         .layout-toggle-btn i { font-size: 18px; color: #D4AF37; margin-bottom: 2px; transition: transform 0.3s; } /* تعديل الذهبي */
         .layout-toggle-btn span { font-size: 10px; color: #aaa; font-weight: bold; }
@@ -132,49 +169,61 @@
 
         /* ==================== سلايدر المباريات المهمة ==================== */
         .matches-carousel {
-            display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-            gap: 15px; padding: 0 15px 15px 15px; scrollbar-width: none; 
-            overscroll-behavior-x: contain; /* تعديل الأداء لمنع تحرك الشاشة يميناً ويساراً */
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 15px;
+            padding: 0 15px 15px 15px;
+            scrollbar-width: none;
+            overscroll-behavior-x: contain;
         }
         .matches-carousel::-webkit-scrollbar { display: none; }
-
         .match-card {
-            min-width: 320px; 
-            border-radius: 16px; padding: 18px; 
-            text-decoration: none; color: #fff;
-            scroll-snap-align: start; display: flex; flex-direction: column; align-items: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.8); transition: transform 0.3s;
-            will-change: transform; backface-visibility: hidden;
-            border-bottom: 3px solid #D4AF37; position: relative; /* تعديل الذهبي */
-            
-            background: linear-gradient(180deg, rgba(20,20,20,0.6) 0%, rgba(20,20,20,0.95) 100%), 
-                        url('https://png.pngtree.com/background/20250107/original/pngtree-indonesian-ball-field-stadium-background-picture-image_15528546.jpg') center center / cover no-repeat;
+            min-width: 320px;
+            border-radius: 16px;
+            padding: 18px;
+            text-decoration: none;
+            color: #fff;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+            transition: transform 0.3s;
+            will-change: transform;
+            backface-visibility: hidden;
+            border-bottom: 3px solid #D4AF37;
+            position: relative;
+            background: linear-gradient(180deg, rgba(20,20,20,0.6) 0%, rgba(20,20,20,0.95) 100%), url('https://png.pngtree.com/background/20250107/original/pngtree-indonesian-ball-field-stadium-background-picture-image_15528546.jpg') center center / cover no-repeat;
         }
-
-        .match-card:only-child {
-            margin: 0 auto;
-        }
-
+        .match-card:only-child { margin: 0 auto; }
         .match-card:active { transform: scale(0.96); }
-        
-        .match-teams {
-            display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px;
-            position: relative; z-index: 1; 
-        }
+        .match-teams { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; position: relative; z-index: 1; }
         .team-logo { width: 55px; height: 55px; object-fit: contain; background: rgba(255,255,255,0.05); border-radius: 50%; padding: 5px; }
         .match-info { display: flex; flex-direction: column; align-items: center; gap: 5px; }
         .vs-text { font-size: 20px; font-weight: bold; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
         .match-name { font-size: 15px; font-weight: bold; color: #eee; text-align: center; position: relative; z-index: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
-
+        
         /* نقطة البث للمباريات */
         .live-badge {
-            display: flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.2); padding: 4px 10px; border-radius: 20px; /* تعديل الذهبي */
-            font-size: 12px; font-weight: bold; color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
         }
         .pulse-dot {
-            width: 8px; height: 8px; background-color: #D4AF37; border-radius: 50%; /* تعديل الذهبي */
-            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); animation: pulse-ring 1.5s infinite; /* تعديل الذهبي */
+            width: 8px;
+            height: 8px;
+            background-color: #D4AF37;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            animation: pulse-ring 1.5s infinite;
         }
         @keyframes pulse-ring {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
@@ -184,96 +233,92 @@
 
         /* ==================== كروت القنوات ==================== */
         .channels-container {
-            padding: 5px 0 25px 0; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 12px; 
+            padding: 5px 0 25px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
             transition: all 0.3s ease;
         }
-
         .channel-item {
-            display: flex; 
-            flex-direction: row; 
-            align-items: center; 
+            display: flex;
+            flex-direction: row;
+            align-items: center;
             justify-content: flex-start;
             text-align: right;
-            
-            width: 92%; 
-            max-width: 500px; 
+            width: 92%;
+            max-width: 500px;
             box-sizing: border-box;
-            
-            padding: 12px 15px; 
-            
+            padding: 12px 15px;
             background: linear-gradient(180deg, #1c1c1c 0%, #0f0f0f 100%);
-            color: #ffffff; 
-            text-decoration: none; 
-            border-radius: 12px; 
-            
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             border-left: 1px solid rgba(255, 255, 255, 0.04);
             border-top: 1px solid rgba(255, 255, 255, 0.04);
             border-right: 1px solid rgba(255, 255, 255, 0.04);
-            
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.8);
             transition: all 0.3s ease;
-            will-change: transform, box-shadow, background; backface-visibility: hidden;
+            will-change: transform, box-shadow, background;
+            backface-visibility: hidden;
             position: relative;
         }
         body.en .channel-item { text-align: left; justify-content: flex-start;}
-
         .channel-item:hover {
-            transform: scale(1.02); 
-            box-shadow: 0 8px 18px rgba(212, 175, 55, 0.15), 0 6px 15px rgba(0, 0, 0, 0.9); /* تعديل الذهبي */
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(212, 175, 55, 0.15), 0 6px 15px rgba(0, 0, 0, 0.9);
             background: linear-gradient(180deg, #252525 0%, #141414 100%);
         }
         .channel-item:active { transform: scale(0.98); }
-        
         .channel-item img {
-            width: 48px; height: 48px; min-width: 48px; 
-            object-fit: contain; border-radius: 8px; margin-left: 15px; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.6); transition: all 0.3s;
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-left: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            transition: all 0.3s;
         }
         body.en .channel-item img { margin-left: 0; margin-right: 15px; }
-
-        .channel-name { 
-            margin: 0; font-size: 16px; font-weight: bold; color: #ffffff; 
-            text-shadow: 0 1px 3px rgba(0,0,0,0.8); transition: all 0.3s;
-        }
-
+        .channel-name { margin: 0; font-size: 16px; font-weight: bold; color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); transition: all 0.3s; }
         .live-text {
-            position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
-            color: #D4AF37; font-size: 12px; font-weight: 900; letter-spacing: 1px; /* تعديل الذهبي */
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5), 0 1px 2px rgba(0, 0, 0, 0.9); /* تعديل الذهبي */
-            pointer-events: none; transition: all 0.3s;
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #D4AF37;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5), 0 1px 2px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+            transition: all 0.3s;
         }
         body.en .live-text { left: auto; right: 22px; }
 
         /* ===== الشرطتين (أعلى اليمين) ===== */
-        .corner-curve-top-right {
-            position: absolute; top: 0; right: 0; width: 25px; height: 25px; pointer-events: none;
-        }
+        .corner-curve-top-right { position: absolute; top: 0; right: 0; width: 25px; height: 25px; pointer-events: none; }
         .corner-curve-top-right::before {
             content: ''; position: absolute; top: 4px; right: 4px; width: 14px; height: 14px;
-            border: 2px solid #D4AF37; border-bottom: none; border-left: none; border-top-right-radius: 8px; /* تعديل الذهبي */
+            border: 2px solid #D4AF37; border-bottom: none; border-left: none; border-top-right-radius: 8px;
         }
         .corner-curve-top-right::after {
             content: ''; position: absolute; top: 8px; right: 8px; width: 9px; height: 9px;
-            border: 2px solid #D4AF37; border-bottom: none; border-left: none; border-top-right-radius: 5px; opacity: 0.6; /* تعديل الذهبي */
+            border: 2px solid #D4AF37; border-bottom: none; border-left: none; border-top-right-radius: 5px; opacity: 0.6;
         }
 
         /* ===== الشرطتين (أسفل اليسار) ===== */
-        .corner-curve-bottom-left {
-            position: absolute; bottom: 0; left: 0; width: 25px; height: 25px; pointer-events: none;
-        }
+        .corner-curve-bottom-left { position: absolute; bottom: 0; left: 0; width: 25px; height: 25px; pointer-events: none; }
         body.en .corner-curve-bottom-left { left: auto; right: 0; transform: scaleX(-1); }
         .corner-curve-bottom-left::before {
             content: ''; position: absolute; bottom: 4px; left: 4px; width: 14px; height: 14px;
-            border: 2px solid #D4AF37; border-top: none; border-right: none; border-bottom-left-radius: 8px; /* تعديل الذهبي */
+            border: 2px solid #D4AF37; border-top: none; border-right: none; border-bottom-left-radius: 8px;
         }
         .corner-curve-bottom-left::after {
             content: ''; position: absolute; bottom: 8px; left: 8px; width: 9px; height: 9px;
-            border: 2px solid #D4AF37; border-top: none; border-right: none; border-bottom-left-radius: 5px; opacity: 0.6; /* تعديل الذهبي */
+            border: 2px solid #D4AF37; border-top: none; border-right: none; border-bottom-left-radius: 5px; opacity: 0.6;
         }
 
         /* ==================== شكل الشبكة الاحترافي ==================== */
@@ -286,64 +331,40 @@
             margin: 0 auto;
             padding: 5px 0 25px 0;
         }
-
         .channels-container.grid-view .channel-item {
-            width: auto;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-            padding: 15px 10px;
-            aspect-ratio: 1; 
+            width: auto; flex-direction: column; justify-content: center; text-align: center; padding: 15px 10px; aspect-ratio: 1;
         }
-
-        .channels-container.grid-view .channel-item img {
-            margin: 0 0 10px 0;
-            width: 40px; height: 40px; min-width: 40px;
-        }
-
-        .channels-container.grid-view .channel-name {
-            font-size: 12px;
-            line-height: 1.3;
-        }
-
-        .channels-container.grid-view .live-text {
-            top: 8px; left: 8px;
-            transform: none;
-            font-size: 9px;
-        }
+        .channels-container.grid-view .channel-item img { margin: 0 0 10px 0; width: 40px; height: 40px; min-width: 40px; }
+        .channels-container.grid-view .channel-name { font-size: 12px; line-height: 1.3; }
+        .channels-container.grid-view .live-text { top: 8px; left: 8px; transform: none; font-size: 9px; }
         body.en .channels-container.grid-view .live-text { left: auto; right: 8px; }
 
         /* ==================== القائمة الجانبية ==================== */
         .sidebar {
-            height: 100%; width: 260px; position: fixed; z-index: 2000; top: 0; 
-            right: 0; transform: translateX(100%);
-            background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            overflow-x: hidden; 
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform; backface-visibility: hidden;
-            padding-top: 10px; box-shadow: -5px 0 15px rgba(0, 0, 0, 0.9);
+            height: 100%; width: 260px; position: fixed; z-index: 2000; top: 0; right: 0;
+            transform: translateX(100%); background: rgba(15, 17, 21, 0.95);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            overflow-x: hidden; transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform; backface-visibility: hidden; padding-top: 10px; box-shadow: -5px 0 15px rgba(0, 0, 0, 0.9);
         }
         body.en .sidebar { right: auto; left: 0; transform: translateX(-100%); box-shadow: 5px 0 15px rgba(0, 0, 0, 0.7); }
         .sidebar.active { transform: translateX(0); }
         body.en .sidebar.active { transform: translateX(0); }
-
         .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; margin-bottom: -10px; }
         .share-btn-top { color: #fff; font-size: 20px; text-decoration: none; transition: color 0.3s; }
-        .share-btn-top:hover { color: #D4AF37; } /* تعديل الذهبي */
+        .share-btn-top:hover { color: #D4AF37; }
         .close-btn { font-size: 30px; background: none; border: none; color: #fff; cursor: pointer; line-height: 1; }
-        
-        .sidebar-text-logo { 
-            display: block; text-align: center; font-size: 28px; font-weight: 900; 
-            margin: 15px auto 15px auto; letter-spacing: 1px; 
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4); /* تعديل الذهبي */
-            font-family: Arial, sans-serif;
+        .sidebar-text-logo {
+            display: block; text-align: center; font-size: 28px; font-weight: 900; margin: 15px auto 15px auto; letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4); font-family: Arial, sans-serif;
         }
-
         .sidebar-section-heading { color: #aaaaaa; font-size: 13px; font-weight: bold; margin: 15px 25px 5px 25px; }
         body.en .sidebar-section-heading { text-align: left; margin: 15px 15px 5px 25px;}
-        .sidebar-divider { height: 1px; background-color: #D4AF37; margin: 8px 25px; } /* تعديل الذهبي */
-        
-        .sidebar-item { padding: 12px 25px; text-decoration: none; font-size: 16px; color: #fff; display: flex; align-items: center; transition: background-color 0.3s; cursor: pointer; }
+        .sidebar-divider { height: 1px; background-color: #D4AF37; margin: 8px 25px; }
+        .sidebar-item {
+            padding: 12px 25px; text-decoration: none; font-size: 16px; color: #fff; display: flex; align-items: center;
+            transition: background-color 0.3s; cursor: pointer;
+        }
         .sidebar-item:hover { background-color: rgba(255, 255, 255, 0.1); }
         .sidebar-item i { margin-left: 15px; font-size: 20px; width: 25px; text-align: center; }
         body.en .sidebar-item i { margin-left: 0; margin-right: 15px; }
@@ -351,21 +372,19 @@
         /* ==================== القائمة السفلية ==================== */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; width: 100%;
-            background: linear-gradient(0deg, #1a1a1a 0%, #0c0c0c 100%); 
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.9); border-top: 1.5px solid #D4AF37; /* تعديل الذهبي */
+            background: linear-gradient(0deg, #1a1a1a 0%, #0c0c0c 100%);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.9); border-top: 1.5px solid #D4AF37;
             display: flex; justify-content: space-around; align-items: center; padding: 18px 0 24px 0; z-index: 1500;
         }
-
         .bottom-nav-item {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            text-decoration: none; flex: 1; cursor: pointer; -webkit-tap-highlight-color: transparent;
-            transition: transform 0.2s;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none;
+            flex: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.2s;
         }
         .bottom-nav-item:active { transform: scale(0.85); }
         .bottom-nav-item i { font-size: 20px; margin-bottom: 4px; color: #d1d1d1; transition: color 0.3s, transform 0.2s; }
         .bottom-nav-item span { font-size: 10px; color: #a0a0a0; white-space: nowrap; text-align: center; transition: color 0.3s; }
-        .bottom-nav-item.active i { color: #D4AF37; transform: translateY(-3px) scale(1.1); } /* تعديل الذهبي */
-        .bottom-nav-item.active span { color: #D4AF37; font-weight: bold; } /* تعديل الذهبي */
+        .bottom-nav-item.active i { color: #D4AF37; transform: translateY(-3px) scale(1.1); }
+        .bottom-nav-item.active span { color: #D4AF37; font-weight: bold; }
 
         /* ==================== النوافذ الزجاجية ==================== */
         .modal-overlay {
@@ -373,137 +392,110 @@
             background: rgba(0, 0, 0, 0.8); z-index: 3000; justify-content: center; align-items: center;
         }
         .modal-content {
-            background: #141414; width: 90%; max-width: 380px; border-radius: 20px; padding: 25px 20px; box-sizing: border-box; text-align: center; border: 1px solid rgba(255,255,255,0.1);
+            background: #141414; width: 90%; max-width: 380px; border-radius: 20px; padding: 25px 20px;
+            box-sizing: border-box; text-align: center; border: 1px solid rgba(255,255,255,0.1);
         }
         .modal-content h2 { margin: 0 0 5px 0; font-size: 22px; color: #ffffff; }
         .modal-content p { margin: 0 0 20px 0; font-size: 14px; color: #cccccc; }
         .modal-input {
-            width: 100%; padding: 12px 15px; margin-bottom: 12px; background: transparent; 
-            border: 1px solid #555; border-radius: 25px; color: #fff; box-sizing: border-box; 
-            font-size: 14px; outline: none; text-align: right; 
+            width: 100%; padding: 12px 15px; margin-bottom: 12px; background: transparent;
+            border: 1px solid #555; border-radius: 25px; color: #fff; box-sizing: border-box; font-size: 14px; outline: none; text-align: right;
         }
-        .modal-input:focus { border-color: #D4AF37; } /* تعديل الذهبي */
+        .modal-input:focus { border-color: #D4AF37; }
         .modal-label { display: block; text-align: right; font-size: 13px; color: #ccc; margin-bottom: 5px; padding-right: 10px; }
         .file-upload-box {
-            border: 1px solid #555; border-radius: 20px; padding: 15px; margin-bottom: 12px;
-            background: transparent; cursor: pointer; color: #aaa;
-            display: flex; flex-direction: column; align-items: center; gap: 8px; transition: border-color 0.3s;
+            border: 1px solid #555; border-radius: 20px; padding: 15px; margin-bottom: 12px; background: transparent;
+            cursor: pointer; color: #aaa; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: border-color 0.3s;
         }
         .file-upload-box i { font-size: 20px; color: #fff; transition: color 0.3s;}
         .modal-buttons { display: flex; gap: 10px; margin-top: 15px; }
-        .btn-submit { flex: 1; padding: 12px; background: #D4AF37; color: #000; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; } /* تعديل الذهبي */
+        .btn-submit { flex: 1; padding: 12px; background: #D4AF37; color: #000; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; }
         .btn-cancel { flex: 1; padding: 12px; background: transparent; color: #fff; border: 1px solid #555; border-radius: 25px; font-size: 16px; cursor: pointer; }
-
+        
         .toast {
-            visibility: hidden; min-width: 250px; background: rgba(30,30,30,0.95); color: #fff; text-align: center; border-radius: 25px; padding: 12px 20px;
-            position: fixed; z-index: 4000; left: 50%; bottom: 80px; transform: translateX(-50%);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.8); border: 1px solid #D4AF37; /* تعديل الذهبي */
-            font-size: 15px; font-weight: bold;
-            opacity: 0; transition: opacity 0.4s, bottom 0.4s;
+            visibility: hidden; min-width: 250px; background: rgba(30,30,30,0.95); color: #fff; text-align: center;
+            border-radius: 25px; padding: 12px 20px; position: fixed; z-index: 4000; left: 50%; bottom: 80px;
+            transform: translateX(-50%); box-shadow: 0 5px 15px rgba(0,0,0,0.8); border: 1px solid #D4AF37;
+            font-size: 15px; font-weight: bold; opacity: 0; transition: opacity 0.4s, bottom 0.4s;
         }
         .toast.show { visibility: visible; opacity: 1; bottom: 120px; }
 
         /* ==================== الوضع النهاري المحسّن (تعديل الألوان) ==================== */
         body.light-mode { background: #F8F9FA; color: #212529; }
-        body.light-mode .app-header { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-bottom: 1.5px solid #1A365D; } /* كحلي أنيق للهيدر */
+        body.light-mode .app-header { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-bottom: 1.5px solid #1A365D; }
         body.light-mode .app-title { color: #1A365D; text-shadow: none; }
+        body.light-mode .app-title .text-white { color: #1A365D !important; } /* تعديل لضمان ظهور اللون الغامق في الوضع الفاتح */
         body.light-mode .icon-btn i { color: #212529; }
-        body.light-mode .icon-btn:hover i, body.light-mode .icon-btn:active i { color: #D4AF37; } /* ذهبي للهوفر */
+        body.light-mode .icon-btn:hover i, body.light-mode .icon-btn:active i { color: #D4AF37; }
         body.light-mode .icon-text { color: #555; }
-        
         body.light-mode .section-title { border-bottom-color: #ccc; }
         body.light-mode .text-white { color: #1A365D; }
         body.light-mode .text-gold { color: #D4AF37; }
-        
         body.light-mode .layout-toggle-btn i { color: #D4AF37; }
         body.light-mode .layout-toggle-btn span { color: #555; }
-        
         body.light-mode .match-card { background-blend-mode: overlay; background-color: rgba(255, 255, 255, 0.9); box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-bottom-color: #D4AF37; color: #212529; }
         body.light-mode .match-name { color: #212529; text-shadow: none; }
         body.light-mode .vs-text { color: #555; text-shadow: none; }
         body.light-mode .live-badge { background: rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.2); color: #D4AF37; }
         body.light-mode .pulse-dot { background-color: #D4AF37; box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-        
-        body.light-mode .channel-item { 
-            background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%); 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
-            border-color: #eee;
-            color: #212529; 
-        }
+        body.light-mode .channel-item { background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-color: #eee; color: #212529; }
         body.light-mode .channel-item:hover { background: #f9f9f9; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         body.light-mode .channel-name { color: #212529; text-shadow: none;}
         body.light-mode .live-text { color: #D4AF37; text-shadow: none;}
-        body.light-mode .corner-curve-top-right::before, body.light-mode .corner-curve-top-right::after,
-        body.light-mode .corner-curve-bottom-left::before, body.light-mode .corner-curve-bottom-left::after { border-color: #D4AF37; }
-        
+        body.light-mode .corner-curve-top-right::before, body.light-mode .corner-curve-top-right::after, body.light-mode .corner-curve-bottom-left::before, body.light-mode .corner-curve-bottom-left::after { border-color: #D4AF37; }
         body.light-mode .bottom-nav { background: #ffffff; border-top: 1.5px solid #1A365D; box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05); }
         body.light-mode .bottom-nav-item i { color: #555; }
         body.light-mode .bottom-nav-item span { color: #555; }
         body.light-mode .bottom-nav-item.active i { color: #1A365D; }
         body.light-mode .bottom-nav-item.active span { color: #1A365D; }
-        
+
         #banned-app-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.9); z-index: 5000; justify-content: center;
-            align-items: center; flex-direction: column; color: #ffffff; text-align: center; padding: 20px;
+            background-color: rgba(0, 0, 0, 0.9); z-index: 5000; justify-content: center; align-items: center; flex-direction: column;
+            color: #ffffff; text-align: center; padding: 20px;
         }
-        #banned-app-message { font-size: 18px; margin-bottom: 20px; color: #D4AF37; font-weight: bold;} /* تعديل الذهبي */
+        #banned-app-message { font-size: 18px; margin-bottom: 20px; color: #D4AF37; font-weight: bold;}
         .modal-button { padding: 10px 20px; margin: 10px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s;}
-        #ok-button { background-color: #D4AF37; color: #000; } /* تعديل الذهبي */
-        #recheck-button { background-color: transparent; color: #D4AF37; border: 1px solid #D4AF37; } /* تعديل الذهبي */
-        
+        #ok-button { background-color: #D4AF37; color: #000; }
+        #recheck-button { background-color: transparent; color: #D4AF37; border: 1px solid #D4AF37; }
+
         /* ==================== نافذة تليجرام ==================== */
         #telegramModal { z-index: 6000; }
-        #telegramModal .modal-content {
-            background-color: #1a1a24; 
-            border-radius: 18px; 
-            padding: 30px 20px; 
-            border: 1px solid rgba(255,255,255,0.05);
-        }
+        #telegramModal .modal-content { background-color: #1a1a24; border-radius: 18px; padding: 30px 20px; border: 1px solid rgba(255,255,255,0.05); }
         .telegram-logo-img { width: 75px; height: 75px; margin-bottom: 15px; }
         .telegram-title { color: #ffffff; font-size: 22px; font-weight: bold; margin: 0 0 10px 0; }
         .telegram-desc { color: #cccccc; font-size: 14px; line-height: 1.6; margin: 0 0 25px 0; padding: 0 10px; }
         .btn-telegram {
-            background-color: #0088cc; color: #ffffff; display: flex; align-items: center; justify-content: center;
-            gap: 10px; width: 100%; padding: 12px; border-radius: 12px; font-size: 16px; font-weight: bold;
-            text-decoration: none; border: none; cursor: pointer; transition: background 0.3s;
+            background-color: #0088cc; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 12px; border-radius: 12px; font-size: 16px; font-weight: bold; text-decoration: none; border: none; cursor: pointer; transition: background 0.3s;
         }
         .btn-telegram:hover { background-color: #0077b5; }
-        .btn-telegram-later {
-            background: transparent; color: #888; border: none; font-size: 14px; margin-top: 15px; cursor: pointer; transition: color 0.3s;
-        }
+        .btn-telegram-later { background: transparent; color: #888; border: none; font-size: 14px; margin-top: 15px; cursor: pointer; transition: color 0.3s; }
         .btn-telegram-later:hover { color: #ccc; }
     </style>
 </head>
 <body>
-    
+
     <div id="sidebar" class="sidebar">
         <div class="sidebar-header">
             <a href="go:share" class="share-btn-top"><i class="fas fa-share-alt"></i></a>
             <button class="close-btn" onclick="toggleSidebar(event)">×</button>
         </div>
-        
         <div class="sidebar-text-logo" data-ar="<span class='text-white'>عبود</span> <span class='text-gold'>TV</span>" data-en="<span class='text-white'>Abood</span> <span class='text-gold'>TV</span>">
             ⚜️ <span class='text-white'>Abood</span> <span class='text-gold'>TV</span> ⚜️
         </div>
-        
         <div class="sidebar-divider"></div>
-
         <div class="sidebar-section-heading">الأقسام</div>
         <a href="go:Sports" class="sidebar-item"><i class="fas fa-home"></i><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
         <a href="go:movies_ser" class="sidebar-item"><i class="fas fa-photo-video"></i><span data-ar="المسلسلات والأفلام" data-en="Series and movies">المسلسلات</span></a>
         <a href="go:G" class="sidebar-item"><i class="fas fa-futbol"></i><span data-ar="مباريات اليوم" data-en="Today's Matches">مباريات اليوم</span></a>
-
         <div class="sidebar-divider"></div>
-
         <div class="sidebar-section-heading">اطلب إضافة</div>
         <a class="sidebar-item" onclick="openRequestModal('series')"><i class="fas fa-download"></i><span data-ar="طلب مسلسل" data-en="Request Series">طلب مسلسل</span></a>
         <a class="sidebar-item" onclick="openRequestModal('movie')"><i class="fas fa-film"></i><span data-ar="طلب فيلم" data-en="Request Movie">طلب فيلم</span></a>
         <a class="sidebar-item" onclick="openRequestModal('channel')"><i class="fas fa-tv"></i><span data-ar="طلب قناة" data-en="Request Channel">طلب قناة</span></a>
         <a class="sidebar-item" onclick="openRequestModal('other')"><i class="fas fa-box-open"></i><span data-ar="طلب اي شيء" data-en="Request Anything">طلب اي شيء</span></a>
-
         <div class="sidebar-divider"></div>
-
         <div class="sidebar-section-heading">تواصل وإعدادات</div>
         <a href="https://t.me/aboudtv" target="_blank" class="sidebar-item"><i class="fas fa-paper-plane"></i><span data-ar="تليجرام" data-en="Telegram">تليجرام</span></a>
         <a href="go:privacy" class="sidebar-item"><i class="fas fa-user-secret"></i><span data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</span></a>
@@ -557,8 +549,11 @@
                 </button>
             </div>
             
-            <div class="app-title" id="app-title" data-ar="عبود TV" data-en="Aboud TV">عبود TV</div>
-            
+            <!-- التعديل تم هنا فقط: إضافة الزخرفة واللون الأبيض لكلمة Abood -->
+            <div class="app-title" id="app-title" data-ar="⚜️ <span class='text-white'>عبود</span> <span class='text-gold'>TV</span> ⚜️" data-en="⚜️ <span class='text-white'>Abood</span> <span class='text-gold'>TV</span> ⚜️">
+                ⚜️ <span class='text-white'>Abood</span> <span class='text-gold'>TV</span> ⚜️
+            </div>
+
             <div class="header-icons">
                 <button class="icon-btn" id="language-toggle-btn" onclick="toggleLanguage()">
                     <span id="language-toggle">EN</span>
@@ -584,16 +579,13 @@
 
         <div class="section-header">
             <div class="section-title" data-ar="<span class='text-white'>أبرز</span> <span class='text-gold'>المباريات</span>" data-en="<span class='text-white'>Top</span> <span class='text-gold'>Matches</span>">
-                <span class='text-white'>أبرز</span> <span class='text-gold'>المباريات</span>
+                <span class='text-white'>أبرز</span>
+                <span class='text-gold'>المباريات</span>
             </div>
         </div>
+
         <div class="matches-carousel">
-            
-
-
-
-          
-<a href="go:0" class="match-card">
+            <a href="go:0" class="match-card">
                 <div class="match-teams">
                     <img src="https://thumb.wikimedia.org/wikipedia/ar/thumb/5/56/Real_Madrid_CF.svg/250px-Real_Madrid_CF.svg.png?utm_source=ar.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" class="team-logo" alt="Team 1">
                     <div class="match-info">
@@ -604,143 +596,104 @@
                 </div>
                 <div class="match-name" data-ar="ريال مدريد VS أوساسونا" data-en="real Madrid">ريال مدريد</div>
             </a>
-
-
-
-
         </div>
-
-    
 
         <div class="section-header">
             <div class="section-title" data-ar="<span class='text-white'>القنوات</span> <span class='text-gold'>الرياضية</span>" data-en="<span class='text-white'>Sports</span> <span class='text-gold'>Channels</span>" style="border:none; width: auto;">
-                <span class='text-white'>القنوات</span> <span class='text-gold'>الرياضية</span>
+                <span class='text-white'>القنوات</span>
+                <span class='text-gold'>الرياضية</span>
             </div>
             <button class="layout-toggle-btn" onclick="toggleChannelLayout()">
-                <i class="fas fa-list" id="layout-icon"></i> <span data-ar="تغيير الشكل" data-en="Change Layout">تغيير الشكل</span>
+                <i class="fas fa-list" id="layout-icon"></i>
+                <span data-ar="تغيير الشكل" data-en="Change Layout">تغيير الشكل</span>
             </button>
         </div>
-          
-       <div class="channels-container grid-view" id="channels-container">
 
-
-
-<a href="go:mu" class="channel-item" data-name="قنوات beIN 4K, beIN Sports">
+        <div class="channels-container grid-view" id="channels-container">
+            <a href="go:mu" class="channel-item" data-name="قنوات beIN 4K, beIN Sports">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXse2cgIuVSVKEqzxp4g4aEV2GZUO7RIO-oHA1TKMIQ&s=10" alt="Icon" loading="lazy">
                 <p class="channel-name" data-ar="beIN Sports" data-en="beIN Sports">قنوات beIN Sports</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
             </a>
-
-
-
-
-<a href="go:lon" class="channel-item" data-name="قنوات beIN 4K, beIN Sports">
+            <a href="go:lon" class="channel-item" data-name="قنوات beIN 4K, beIN Sports">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeSthgwaHQGSPttLKPndR24pf_G_TNnSet6WK9nMRKq_emJgHzRgJPUPc&s=10" alt="Icon" loading="lazy">
                 <p class="channel-name" data-ar="Alwan Sports" data-en="Alwan Sports">كل القنوات</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a> 
-
-
-<a href="go:solo" class="channel-item" data-name="قنوات beIN 4K, beIN Sports">
+            </a>
+            <a href="go:solo" class="channel-item" data-name="قنوات beIN 4K, beIN Sports">
                 <img src="https://s15.gifyu.com/images/bgH9n.png" alt="Icon" loading="lazy">
                 <p class="channel-name" data-ar="SOLO SPORTS" data-en="solo sports">كل القنوات</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a> 
-
-         
-          
-
-            <a href="go:counsports" class="channel-item" data-name="arab sport الرياضة العربية ">  
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXvpU_aC1d8SvtiEH85sQgB1ZvyEgMP8Km4J36gHUkg&s=10" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="الرياضة العربية" data-en="Arabe SPORT">الرياضة العربية</p>  
+            </a>
+            <a href="go:counsports" class="channel-item" data-name="arab sport الرياضة العربية ">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXvpU_aC1d8SvtiEH85sQgB1ZvyEgMP8Km4J36gHUkg&s=10" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="الرياضة العربية" data-en="Arabe SPORT">الرياضة العربية</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-            <a href="go:th" class="channel-item" data-name="ثمانية Thamaneya">  
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV_bIgzSRBKcfYFxDSHy4NkpeLZ3iTAsLMawkW9p6q6w&s=10" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="ثمانية Thamaneya" data-en="Thamaneya">ثمانية Thamaneya</p>  
+            </a>
+            <a href="go:th" class="channel-item" data-name="ثمانية Thamaneya">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV_bIgzSRBKcfYFxDSHy4NkpeLZ3iTAsLMawkW9p6q6w&s=10" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="ثمانية Thamaneya" data-en="Thamaneya">ثمانية Thamaneya</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-            <a href="go:star" class="channel-item" data-name="starz play --- ستارز بلاي">  
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb0laacfrHaF-T5KXH2OTd8sTWKOPLA7Bb_GfCIe7Va6KA_ljnTFt0_ZA&s=10" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="ستارز بلاي" data-en="Starz Play">ستارز بلاي</p>  
+            </a>
+            <a href="go:star" class="channel-item" data-name="starz play --- ستارز بلاي">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb0laacfrHaF-T5KXH2OTd8sTWKOPLA7Bb_GfCIe7Va6KA_ljnTFt0_ZA&s=10" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="ستارز بلاي" data-en="Starz Play">ستارز بلاي</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-<a href="go:mac" class="channel-item" data-name="mbc ACTION --- ام بي سي اكشن">  
-                <img src="https://yt3.googleusercontent.com/QxKr4W3rhAp6Yk8YYWF_9OapGM5GuucEHrBazKXsGTngBJh-iFeVi02YrqvmIOj7r6IoovFqr6s=s900-c-k-c0x00ffffff-no-rj" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="MBC ACTION" data-en="MBC ACTION">MBC ACTION</p>  
+            </a>
+            <a href="go:mac" class="channel-item" data-name="mbc ACTION --- ام بي سي اكشن">
+                <img src="https://yt3.googleusercontent.com/QxKr4W3rhAp6Yk8YYWF_9OapGM5GuucEHrBazKXsGTngBJh-iFeVi02YrqvmIOj7r6IoovFqr6s=s900-c-k-c0x00ffffff-no-rj" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="MBC ACTION" data-en="MBC ACTION">MBC ACTION</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-
-
-
-
-            <a href="go:shsport" class="channel-item" data-name="شاهد سبورت ---- shahid sport">  
-                <img src="https://cdn.rmz.gg/products/images/ba175c8f76a362fe2b371aa9554adda734c34f56.webp" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="شاهد Sports" data-en="Shahid SPORT">شاهد Sports</p>  
+            </a>
+            <a href="go:shsport" class="channel-item" data-name="شاهد سبورت ---- shahid sport">
+                <img src="https://cdn.rmz.gg/products/images/ba175c8f76a362fe2b371aa9554adda734c34f56.webp" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="شاهد Sports" data-en="Shahid SPORT">شاهد Sports</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-            <a href="go:adsports1" class="channel-item" data-name="أبو ظبي----AD Sports">  
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTAj7-g9FyllAXXc9DlnI0kwWALtwFX6Y4MLZBUWsDOg&s=10" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="أبو ظبي الرياضية" data-en="AD Sports">أبو ظبي الرياضية</p>  
+            </a>
+            <a href="go:adsports1" class="channel-item" data-name="أبو ظبي----AD Sports">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTAj7-g9FyllAXXc9DlnI0kwWALtwFX6Y4MLZBUWsDOg&s=10" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="أبو ظبي الرياضية" data-en="AD Sports">أبو ظبي الرياضية</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-            <a href="go:khsport" class="channel-item" data-name="الكأس elkhass">  
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDR9EOvlgh1Aj0lffHei7WMDSQL7ruRFp-Mc5OuFco1g&s" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="الكأس الرياضية" data-en="Elkhass SPORT">الكأس الرياضية</p>  
+            </a>
+            <a href="go:khsport" class="channel-item" data-name="الكأس elkhass">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDR9EOvlgh1Aj0lffHei7WMDSQL7ruRFp-Mc5OuFco1g&s" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="الكأس الرياضية" data-en="Elkhass SPORT">الكأس الرياضية</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a>  
-
-            
-<a href="go:on0" class="channel-item" data-name="ON SPORTS">  
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLAnwlJCgwADAE5SlEFzDvTPEJnVj3OjCn8zd9iYEBBA&s=10" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="ON SPORTS" data-en="ON SPORTS">الوان الرياضية</p>  
+            </a>
+            <a href="go:on0" class="channel-item" data-name="ON SPORTS">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLAnwlJCgwADAE5SlEFzDvTPEJnVj3OjCn8zd9iYEBBA&s=10" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="ON SPORTS" data-en="ON SPORTS">الوان الرياضية</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a> 
-
-
-
-
-
-            <a href="go:test" class="channel-item" data-name="تجربة">  
-                <img src="https://img.magnific.com/free-vector/vip-with-crown-composition_1284-36184.jpg?semt=ais_hybrid&w=740&q=80" alt="Icon" loading="lazy">  
-                <p class="channel-name" data-ar="VIP" data-en="VIP">VIP</p>  
+            </a>
+            <a href="go:test" class="channel-item" data-name="تجربة">
+                <img src="https://img.magnific.com/free-vector/vip-with-crown-composition_1284-36184.jpg?semt=ais_hybrid&w=740&q=80" alt="Icon" loading="lazy">
+                <p class="channel-name" data-ar="VIP" data-en="VIP">VIP</p>
                 <span class="live-text">LIVE</span>
                 <div class="corner-curve-top-right"></div>
                 <div class="corner-curve-bottom-left"></div>
-            </a> 
-
-
-
-
-
+            </a>
         </div>
     </div>
 
@@ -793,21 +746,22 @@
     <div id="toast-notification" class="toast"></div>
 
     <script>
-        (function() { emailjs.init("lHfSFDt4O605CyLwE"); })(); 
+        (function() {
+            emailjs.init("lHfSFDt4O605CyLwE");
+        })();
 
-        let currentRequestType = 'طلب مسلسل'; 
+        let currentRequestType = 'طلب مسلسل';
 
         function toggleChannelLayout() {
             const container = document.getElementById('channels-container');
             const icon = document.getElementById('layout-icon');
-            
             if (container.classList.contains('grid-view')) {
                 container.classList.remove('grid-view');
-                icon.className = 'fas fa-th-large'; 
+                icon.className = 'fas fa-th-large';
                 localStorage.setItem('channels_layout', 'list');
             } else {
                 container.classList.add('grid-view');
-                icon.className = 'fas fa-list'; 
+                icon.className = 'fas fa-list';
                 localStorage.setItem('channels_layout', 'grid');
             }
         }
@@ -816,7 +770,6 @@
             const savedLayout = localStorage.getItem('channels_layout') || 'grid';
             const container = document.getElementById('channels-container');
             const icon = document.getElementById('layout-icon');
-            
             if (savedLayout === 'list' && container) {
                 container.classList.remove('grid-view');
                 icon.className = 'fas fa-th-large';
@@ -824,11 +777,10 @@
                 container.classList.add('grid-view');
                 icon.className = 'fas fa-list';
             }
-            
-            checkNotification(); 
-            updateTexts(); 
-            checkBannedApps();
 
+            checkNotification();
+            updateTexts();
+            checkBannedApps();
             setTimeout(() => {
                 if (!localStorage.getItem('telegram_modal_seen')) {
                     document.getElementById('telegramModal').style.display = 'flex';
@@ -845,7 +797,9 @@
             const toast = document.getElementById("toast-notification");
             toast.textContent = message;
             toast.className = "toast show";
-            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+            setTimeout(function(){
+                toast.className = toast.className.replace("show", "");
+            }, 3000);
         }
 
         /* إصلاح وظيفة التنقل لتجنب تكرار الصفحات في سجل الرجوع */
@@ -857,7 +811,6 @@
             const body = document.body;
             body.classList.toggle('light-mode');
             const btn = document.getElementById('themeToggleBtn');
-            
             if (body.classList.contains('light-mode')) {
                 btn.innerText = 'إلغاء الوضع النهاري';
                 btn.style.backgroundColor = '#1A365D'; // كحلي في الوضع الفاتح
@@ -871,9 +824,12 @@
 
         function openSettingsModal() {
             const sidebar = document.getElementById('sidebar');
-            if(sidebar.classList.contains('active')) { sidebar.classList.remove('active'); }
+            if(sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
             document.getElementById('settingsModal').style.display = 'flex';
         }
+
         function closeSettingsModal() {
             document.getElementById('settingsModal').style.display = 'none';
         }
@@ -882,9 +838,9 @@
             const text = document.getElementById('uploadText');
             const icon = document.getElementById('uploadIcon');
             if (input.files && input.files[0]) {
-                text.innerText = input.files[0].name; 
-                icon.className = 'fas fa-check-circle'; 
-                icon.style.color = '#D4AF37';  /* تعديل الذهبي */
+                text.innerText = input.files[0].name;
+                icon.className = 'fas fa-check-circle';
+                icon.style.color = '#D4AF37'; /* تعديل الذهبي */
             } else {
                 text.innerText = 'اضغط لاختيار صورة';
                 icon.className = 'fas fa-download';
@@ -895,7 +851,8 @@
         document.getElementById('requestForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
-            btn.innerText = 'جاري الإرسال...'; btn.disabled = true;
+            btn.innerText = 'جاري الإرسال...';
+            btn.disabled = true;
 
             const templateParams = {
                 to_email: 'abdallasaed98@gmail.com',
@@ -905,55 +862,73 @@
             };
 
             emailjs.send('service_jsj3s9q', 'template_9f2ss3x', templateParams)
-                .then(() => {
-                    showToast('تم إرسال طلبك بنجاح!');
-                    closeRequestModal(); 
-                    btn.innerText = 'إرسال الطلب'; btn.disabled = false;
-                }).catch(err => {
-                    showToast('حدث خطأ. يرجى المحاولة لاحقاً.');
-                    btn.innerText = 'إرسال الطلب'; btn.disabled = false;
-                });
+            .then(() => {
+                showToast('تم إرسال طلبك بنجاح!');
+                closeRequestModal();
+                btn.innerText = 'إرسال الطلب';
+                btn.disabled = false;
+            }).catch(err => {
+                showToast('حدث خطأ. يرجى المحاولة لاحقاً.');
+                btn.innerText = 'إرسال الطلب';
+                btn.disabled = false;
+            });
         });
 
         function openRequestModal(type) {
             const sidebar = document.getElementById('sidebar');
-            if(sidebar.classList.contains('active')) { sidebar.classList.remove('active'); }
-            
+            if(sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
             const title = document.getElementById('modalTitle');
             const desc = document.getElementById('modalDesc');
             const nameInput = document.getElementById('seriesName');
             const countryInput = document.getElementById('seriesCountry');
 
             if(type === 'movie') {
-                currentRequestType = 'طلب فيلم'; title.innerText = 'طلب فيلم'; desc.innerText = 'اكتب اسم الفيلم الذي تريد إضافته';
-                nameInput.placeholder = 'اسم الفيلم *'; countryInput.placeholder = 'دولة الفيلم *';
+                currentRequestType = 'طلب فيلم';
+                title.innerText = 'طلب فيلم';
+                desc.innerText = 'اكتب اسم الفيلم الذي تريد إضافته';
+                nameInput.placeholder = 'اسم الفيلم *';
+                countryInput.placeholder = 'دولة الفيلم *';
             } else if(type === 'channel') {
-                currentRequestType = 'طلب قناة'; title.innerText = 'طلب قناة'; desc.innerText = 'اكتب اسم القناة التي تريد إضافتها';
-                nameInput.placeholder = 'اسم القناة *'; countryInput.placeholder = 'دولة القناة *';
+                currentRequestType = 'طلب قناة';
+                title.innerText = 'طلب قناة';
+                desc.innerText = 'اكتب اسم القناة التي تريد إضافتها';
+                nameInput.placeholder = 'اسم القناة *';
+                countryInput.placeholder = 'دولة القناة *';
             } else if(type === 'other') {
-                currentRequestType = 'طلب أي شيء'; title.innerText = 'طلب أي شيء'; desc.innerText = 'اكتب تفاصيل طلبك';
-                nameInput.placeholder = 'اسم الطلب *'; countryInput.placeholder = 'التفاصيل / الفئة *';
+                currentRequestType = 'طلب أي شيء';
+                title.innerText = 'طلب أي شيء';
+                desc.innerText = 'اكتب تفاصيل طلبك';
+                nameInput.placeholder = 'اسم الطلب *';
+                countryInput.placeholder = 'التفاصيل / الفئة *';
             } else if(type === 'support') {
-                currentRequestType = 'الدعم الفني'; title.innerText = 'الدعم الفني'; desc.innerText = 'كيف يمكننا مساعدتك؟';
-                nameInput.placeholder = 'عنوان المشكلة *'; countryInput.placeholder = 'رقم الهاتف للتواصل *';
+                currentRequestType = 'الدعم الفني';
+                title.innerText = 'الدعم الفني';
+                desc.innerText = 'كيف يمكننا مساعدتك؟';
+                nameInput.placeholder = 'عنوان المشكلة *';
+                countryInput.placeholder = 'رقم الهاتف للتواصل *';
             } else {
-                currentRequestType = 'طلب مسلسل'; title.innerText = 'طلب مسلسل'; desc.innerText = 'اكتب اسم المسلسل الذي تريد إضافته';
-                nameInput.placeholder = 'اسم المسلسل *'; countryInput.placeholder = 'دولة المسلسل *';
+                currentRequestType = 'طلب مسلسل';
+                title.innerText = 'طلب مسلسل';
+                desc.innerText = 'اكتب اسم المسلسل الذي تريد إضافته';
+                nameInput.placeholder = 'اسم المسلسل *';
+                countryInput.placeholder = 'دولة المسلسل *';
             }
             document.getElementById('requestModal').style.display = 'flex';
         }
 
-        function closeRequestModal() { 
-            document.getElementById('requestModal').style.display = 'none'; 
+        function closeRequestModal() {
+            document.getElementById('requestModal').style.display = 'none';
             document.getElementById('uploadText').innerText = 'اضغط لاختيار صورة';
             document.getElementById('uploadIcon').className = 'fas fa-download';
             document.getElementById('uploadIcon').style.color = '#fff';
             document.getElementById('requestForm').reset();
         }
-        
-        window.addEventListener('click', function(e) { 
-            if(e.target == document.getElementById('requestModal')) closeRequestModal(); 
-            if(e.target == document.getElementById('settingsModal')) closeSettingsModal(); 
+
+        window.addEventListener('click', function(e) {
+            if(e.target == document.getElementById('requestModal')) closeRequestModal();
+            if(e.target == document.getElementById('settingsModal')) closeSettingsModal();
             if(e.target == document.getElementById('telegramModal')) closeTelegramModal();
         });
 
@@ -968,14 +943,14 @@
         });
 
         function toggleSidebar(event) {
-            if(event) event.stopPropagation(); 
+            if(event) event.stopPropagation();
             const sidebar = document.getElementById('sidebar');
             const searchBar = document.getElementById('search-bar-container');
-            if (searchBar.style.display === 'flex') toggleSearch(true); 
+            if (searchBar.style.display === 'flex') toggleSearch(true);
             sidebar.classList.toggle('active');
         }
 
-        const NOTIF_ID = "vp"; 
+        const NOTIF_ID = "vp";
         function checkNotification() {
             const badge = document.getElementById('notif-badge');
             if (localStorage.getItem('user_notif_id') === NOTIF_ID) badge.classList.add('badge-hidden');
@@ -992,20 +967,24 @@
         function toggleLanguage() {
             const body = document.body;
             if (currentLang === 'ar') {
-                body.setAttribute('dir', 'ltr'); body.classList.add('en');
-                document.getElementById('language-toggle').textContent = 'عربي'; currentLang = 'en';
+                body.setAttribute('dir', 'ltr');
+                body.classList.add('en');
+                document.getElementById('language-toggle').textContent = 'عربي';
+                currentLang = 'en';
             } else {
-                body.setAttribute('dir', 'rtl'); body.classList.remove('en');
-                document.getElementById('language-toggle').textContent = 'EN'; currentLang = 'ar';
+                body.setAttribute('dir', 'rtl');
+                body.classList.remove('en');
+                document.getElementById('language-toggle').textContent = 'EN';
+                currentLang = 'ar';
             }
             updateTexts();
             const sidebar = document.getElementById('sidebar');
             if (sidebar.classList.contains('active')) {
                 sidebar.classList.remove('active');
-                setTimeout(() => sidebar.classList.add('active'), 50); 
+                setTimeout(() => sidebar.classList.add('active'), 50);
             }
         }
-        
+
         function updateTexts() {
             const els = document.querySelectorAll('[data-ar], #app-title, #search-input, .channel-name, .bottom-nav-item span, .section-title, .match-name');
             const attr = currentLang === 'ar' ? 'data-ar' : 'data-en';
@@ -1027,9 +1006,12 @@
             const sidebar = document.getElementById('sidebar');
             if (sidebar.classList.contains('active') && !isFromSidebar) toggleSidebar();
             if (searchBar.style.display === 'flex') {
-                searchBar.style.display = 'none'; searchInput.value = ''; performSearch(); 
+                searchBar.style.display = 'none';
+                searchInput.value = '';
+                performSearch();
             } else {
-                searchBar.style.display = 'flex'; searchInput.focus(); 
+                searchBar.style.display = 'flex';
+                searchInput.focus();
             }
         }
 
@@ -1054,14 +1036,20 @@
             let banned = false, appName = '';
             if (typeof Android !== 'undefined' && typeof Android.isPackageInstalled === 'function') {
                 for (let app of bannedApps) {
-                    if (Android.isPackageInstalled(app.package)) { banned = true; appName = app.name; break; }
+                    if (Android.isPackageInstalled(app.package)) {
+                        banned = true;
+                        appName = app.name;
+                        break;
+                    }
                 }
             }
             const modal = document.getElementById('banned-app-modal');
             if (banned) {
                 document.getElementById('banned-app-message').textContent = `تنبيه أمني: يرجى إزالة تطبيق ${appName} للمتابعة.`;
                 modal.style.display = 'flex';
-            } else modal.style.display = 'none';
+            } else {
+                modal.style.display = 'none';
+            }
         }
 
         function exitApp() {
@@ -1073,7 +1061,6 @@
             const bottomNav = document.querySelector('.bottom-nav');
             const activeElement = document.activeElement;
             const isInputFocused = activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA');
-
             if (isInputFocused) {
                 bottomNav.style.display = 'none';
             } else {
@@ -1083,202 +1070,184 @@
     </script>
 
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const removeDefaultFocus = document.createElement('style');
-        removeDefaultFocus.innerHTML = `
-            *, *:focus, *:active, *:focus-visible {
-                outline: none !important;
-                -webkit-tap-highlight-color: transparent !important;
-            }
-        `;
-        document.head.appendChild(removeDefaultFocus);
+        document.addEventListener('DOMContentLoaded', () => {
+            const removeDefaultFocus = document.createElement('style');
+            removeDefaultFocus.innerHTML = `
+                *, *:focus, *:active, *:focus-visible {
+                    outline: none !important;
+                    -webkit-tap-highlight-color: transparent !important;
+                }
+            `;
+            document.head.appendChild(removeDefaultFocus);
 
-        // تعديل لون التركيز (Focus) للريموت
-        const style = document.createElement('style');
-        style.innerHTML = `
-            .tv-focus-active {
-                outline: 2px solid #D4AF37 !important; /* اللون الذهبي الجديد */
-                outline-offset: 3px !important;
-                transform: scale(1.05) !important;
-                transition: transform 0.15s ease-out, outline-offset 0.15s ease-out !important;
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.6) !important; /* توهج ذهبي ناعم */
-                z-index: 10 !important;
-                position: relative !important;
-            }
-            
-            .icon-btn.tv-focus-active, .bottom-nav-item.tv-focus-active, .close-search-btn.tv-focus-active {
-                background-color: rgba(34, 34, 34, 0.9) !important;
-                border-radius: 8px !important;
-                padding: 4px 10px !important; 
-                z-index: 1600 !important;
-            }
-            .icon-btn.tv-focus-active i, .icon-btn.tv-focus-active .icon-text, 
-            .bottom-nav-item.tv-focus-active i, .bottom-nav-item.tv-focus-active span {
-                color: #D4AF37 !important;
-                text-shadow: 0 0 5px rgba(212, 175, 55, 0.5); /* اللون الذهبي الجديد */
-            }
-        `;
-        document.head.appendChild(style);
+            // تعديل لون التركيز (Focus) للريموت
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .tv-focus-active {
+                    outline: 2px solid #D4AF37 !important; /* اللون الذهبي الجديد */
+                    outline-offset: 3px !important;
+                    transform: scale(1.05) !important;
+                    transition: transform 0.15s ease-out, outline-offset 0.15s ease-out !important;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.6) !important; /* توهج ذهبي ناعم */
+                    z-index: 10 !important;
+                    position: relative !important;
+                }
+                .icon-btn.tv-focus-active, .bottom-nav-item.tv-focus-active, .close-search-btn.tv-focus-active {
+                    background-color: rgba(34, 34, 34, 0.9) !important;
+                    border-radius: 8px !important;
+                    padding: 4px 10px !important;
+                    z-index: 1600 !important;
+                }
+                .icon-btn.tv-focus-active i, .icon-btn.tv-focus-active .icon-text, .bottom-nav-item.tv-focus-active i, .bottom-nav-item.tv-focus-active span {
+                    color: #D4AF37 !important;
+                    text-shadow: 0 0 5px rgba(212, 175, 55, 0.5); /* اللون الذهبي الجديد */
+                }
+            `;
+            document.head.appendChild(style);
 
-        const getClickables = () => {
-            let els = Array.from(document.querySelectorAll('a, button, input, [onclick], [tabindex]:not([tabindex="-1"]), .close-search-btn'));
-            
-            const sidebar = document.getElementById('sidebar');
-            const isSidebarOpen = sidebar && sidebar.classList.contains('active');
-            const searchBar = document.getElementById('search-bar-container');
-            const isSearchOpen = searchBar && searchBar.style.display === 'flex';
-            const activeModal = Array.from(document.querySelectorAll('.modal-overlay')).find(m => window.getComputedStyle(m).display !== 'none');
-
-            return els.filter(el => {
-                const rect = el.getBoundingClientRect();
-                const style = window.getComputedStyle(el);
+            const getClickables = () => {
+                let els = Array.from(document.querySelectorAll('a, button, input, [onclick], [tabindex]:not([tabindex="-1"]), .close-search-btn'));
+                const sidebar = document.getElementById('sidebar');
+                const isSidebarOpen = sidebar && sidebar.classList.contains('active');
+                const searchBar = document.getElementById('search-bar-container');
+                const isSearchOpen = searchBar && searchBar.style.display === 'flex';
+                const activeModal = Array.from(document.querySelectorAll('.modal-overlay')).find(m => window.getComputedStyle(m).display !== 'none');
                 
-                if (rect.width === 0 || rect.height === 0 || style.visibility === 'hidden' || style.display === 'none' || style.opacity === '0') return false;
+                return els.filter(el => {
+                    const rect = el.getBoundingClientRect();
+                    const style = window.getComputedStyle(el);
+                    if (rect.width === 0 || rect.height === 0 || style.visibility === 'hidden' || style.display === 'none' || style.opacity === '0') return false;
+                    if (activeModal) return activeModal.contains(el);
+                    if (isSidebarOpen) return sidebar.contains(el);
+                    if (isSearchOpen && searchBar.contains(el)) return true;
+                    if (sidebar && sidebar.contains(el)) return false;
+                    if (searchBar && searchBar.contains(el)) return false;
+                    if (el.closest('.modal-overlay')) return false;
+                    return true;
+                });
+            };
 
-                if (activeModal) return activeModal.contains(el);
-                if (isSidebarOpen) return sidebar.contains(el);
-                if (isSearchOpen && searchBar.contains(el)) return true;
+            const applyFocus = (el) => {
+                if (!el) return;
+                document.querySelectorAll('.tv-focus-active').forEach(e => e.classList.remove('tv-focus-active'));
+                el.classList.add('tv-focus-active');
+                el.focus();
+                const rect = el.getBoundingClientRect();
+                if (rect.top < 60 || rect.bottom > window.innerHeight - 60) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+                }
+            };
 
-                if (sidebar && sidebar.contains(el)) return false;
-                if (searchBar && searchBar.contains(el)) return false;
-                if (el.closest('.modal-overlay')) return false;
+            setTimeout(() => {
+                const firstMatch = document.querySelector('.match-card');
+                const clickables = getClickables();
+                if (firstMatch && clickables.includes(firstMatch)) {
+                    applyFocus(firstMatch);
+                } else if (clickables.length > 0) {
+                    applyFocus(clickables[0]);
+                }
+            }, 300);
 
-                return true;
-            });
-        };
+            document.addEventListener('keydown', (e) => {
+                const keys = [37, 38, 39, 40, 13];
+                if (!keys.includes(e.keyCode)) return;
+                const clickables = getClickables();
+                if (clickables.length === 0) return;
+                let current = document.querySelector('.tv-focus-active');
+                
+                if (!current || !clickables.includes(current)) {
+                    const firstVisible = clickables.find(el => el.getBoundingClientRect().top >= 0) || clickables[0];
+                    applyFocus(firstVisible);
+                    if (e.keyCode !== 13) e.preventDefault();
+                    return;
+                }
 
-        const applyFocus = (el) => {
-            if (!el) return;
-            document.querySelectorAll('.tv-focus-active').forEach(e => e.classList.remove('tv-focus-active'));
-            el.classList.add('tv-focus-active');
-            el.focus(); 
-            
-            const rect = el.getBoundingClientRect();
-            if (rect.top < 60 || rect.bottom > window.innerHeight - 60) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-            }
-        };
-
-        setTimeout(() => {
-            const firstMatch = document.querySelector('.match-card');
-            const clickables = getClickables();
-            if (firstMatch && clickables.includes(firstMatch)) {
-                applyFocus(firstMatch);
-            } else if (clickables.length > 0) {
-                applyFocus(clickables[0]);
-            }
-        }, 300);
-
-        document.addEventListener('keydown', (e) => {
-            const keys = [37, 38, 39, 40, 13];
-            if (!keys.includes(e.keyCode)) return;
-
-            const clickables = getClickables();
-            if (clickables.length === 0) return;
-
-            let current = document.querySelector('.tv-focus-active');
-
-            if (!current || !clickables.includes(current)) {
-                const firstVisible = clickables.find(el => el.getBoundingClientRect().top >= 0) || clickables[0];
-                applyFocus(firstVisible);
-                if (e.keyCode !== 13) e.preventDefault(); 
-                return;
-            }
-
-            if (e.keyCode === 13) {
-                e.preventDefault(); 
-                if (current) {
-                    current.classList.remove('tv-focus-active');
-                    
-                    /* إصلاح التداخل هنا: تنفيذ نقرة واحدة إما برمجياً أو عبر الرابط */
-                    if (current.tagName.toLowerCase() === 'a' && current.hasAttribute('href')) {
-                        const href = current.getAttribute('href');
-                        if(href && !href.startsWith('javascript:')) {
-                            window.location.href = href;
+                if (e.keyCode === 13) {
+                    e.preventDefault();
+                    if (current) {
+                        current.classList.remove('tv-focus-active');
+                        /* إصلاح التداخل هنا: تنفيذ نقرة واحدة إما برمجياً أو عبر الرابط */
+                        if (current.tagName.toLowerCase() === 'a' && current.hasAttribute('href')) {
+                            const href = current.getAttribute('href');
+                            if(href && !href.startsWith('javascript:')) {
+                                window.location.href = href;
+                            } else {
+                                current.click();
+                            }
                         } else {
                             current.click();
                         }
-                    } else {
-                        current.click();
                     }
+                    return;
                 }
-                return;
-            }
 
-            e.preventDefault(); 
+                e.preventDefault();
+                const navDirs = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
+                const dir = navDirs[e.keyCode];
+                const currentRect = current.getBoundingClientRect();
+                let bestMatch = null;
+                let minDistance = Infinity;
+                const cX = currentRect.left + currentRect.width / 2;
+                const cY = currentRect.top + currentRect.height / 2;
 
-            const navDirs = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
-            const dir = navDirs[e.keyCode];
-
-            const currentRect = current.getBoundingClientRect();
-            let bestMatch = null;
-            let minDistance = Infinity;
-
-            const cX = currentRect.left + currentRect.width / 2;
-            const cY = currentRect.top + currentRect.height / 2;
-
-            clickables.forEach(el => {
-                if (el === current) return;
-                const rect = el.getBoundingClientRect();
-                const rX = rect.left + rect.width / 2;
-                const rY = rect.top + rect.height / 2;
-
-                let isCandidate = false;
-                
-                if (dir === 'up' && rY < cY - 15) isCandidate = true;
-                if (dir === 'down' && rY > cY + 15) isCandidate = true;
-                if (dir === 'left' && rX < cX - 15) isCandidate = true;
-                if (dir === 'right' && rX > cX + 15) isCandidate = true;
-
-                if (isCandidate) {
-                    const dx = Math.abs(rX - cX);
-                    const dy = Math.abs(rY - cY);
-                    let distance;
-
-                    if (dir === 'up' || dir === 'down') {
-                        const overlapX = Math.max(0, Math.min(currentRect.right, rect.right) - Math.max(currentRect.left, rect.left));
-                        if (overlapX > 0) {
-                            distance = dy; 
-                        } else {
-                            distance = dy + (dx * 15); 
-                        }
-                    } else { 
-                        const overlapY = Math.max(0, Math.min(currentRect.bottom, rect.bottom) - Math.max(currentRect.top, rect.top));
-                        if (overlapY > 0) {
-                            distance = dx; 
-                        } else {
-                            distance = dx + (dy * 15); 
-                        }
-                    }
+                clickables.forEach(el => {
+                    if (el === current) return;
+                    const rect = el.getBoundingClientRect();
+                    const rX = rect.left + rect.width / 2;
+                    const rY = rect.top + rect.height / 2;
+                    let isCandidate = false;
                     
-                    if (distance < minDistance) {
-                        minDistance = distance;
-                        bestMatch = el;
+                    if (dir === 'up' && rY < cY - 15) isCandidate = true;
+                    if (dir === 'down' && rY > cY + 15) isCandidate = true;
+                    if (dir === 'left' && rX < cX - 15) isCandidate = true;
+                    if (dir === 'right' && rX > cX + 15) isCandidate = true;
+
+                    if (isCandidate) {
+                        const dx = Math.abs(rX - cX);
+                        const dy = Math.abs(rY - cY);
+                        let distance;
+                        if (dir === 'up' || dir === 'down') {
+                            const overlapX = Math.max(0, Math.min(currentRect.right, rect.right) - Math.max(currentRect.left, rect.left));
+                            if (overlapX > 0) {
+                                distance = dy;
+                            } else {
+                                distance = dy + (dx * 15);
+                            }
+                        } else {
+                            const overlapY = Math.max(0, Math.min(currentRect.bottom, rect.bottom) - Math.max(currentRect.top, rect.top));
+                            if (overlapY > 0) {
+                                distance = dx;
+                            } else {
+                                distance = dx + (dy * 15);
+                            }
+                        }
+                        if (distance < minDistance) {
+                            minDistance = distance;
+                            bestMatch = el;
+                        }
                     }
+                });
+                if (bestMatch) {
+                    applyFocus(bestMatch);
                 }
             });
 
-            if (bestMatch) {
-                applyFocus(bestMatch);
-            }
-        });
+            /* إعادة تفعيل كود اللمس للشاشات */
+            document.addEventListener('touchstart', (e) => {
+                const target = e.target.closest('a, button, input, [onclick], [tabindex], .close-search-btn');
+                if (target && getClickables().includes(target)) {
+                    applyFocus(target);
+                }
+            }, {passive: true});
 
-        /* إعادة تفعيل كود اللمس للشاشات */
-        document.addEventListener('touchstart', (e) => {
-             const target = e.target.closest('a, button, input, [onclick], [tabindex], .close-search-btn');
-             if (target && getClickables().includes(target)) {
-                 applyFocus(target);
-             }
-        }, {passive: true});
-        
-        window.addEventListener('pageshow', () => {
-            if (document.activeElement && document.activeElement !== document.body) {
-                document.activeElement.blur();
-            }
-            const activeFocus = document.querySelector('.tv-focus-active');
-            if (activeFocus) activeFocus.classList.remove('tv-focus-active');
+            window.addEventListener('pageshow', () => {
+                if (document.activeElement && document.activeElement !== document.body) {
+                    document.activeElement.blur();
+                }
+                const activeFocus = document.querySelector('.tv-focus-active');
+                if (activeFocus) activeFocus.classList.remove('tv-focus-active');
+            });
         });
-    });
     </script>
     <script data-cfasync="false" src="https://czernik.org/14/5804570d5a1f44bf8fe197c8f811cf3a"></script>
 </body>
