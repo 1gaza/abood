@@ -9,43 +9,43 @@
         
         html, body {
             width: 100%;
-            height: 100%;
-            overflow: hidden;
+            height: auto;
+            min-height: 100%;
+            overflow-x: hidden;
             background: #0c0c0c;
             font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .ad-strip-wrapper {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             width: 100%;
-            height: 100%;
             background: #0c0c0c;
-            border-top: 1px solid rgba(212, 175, 55, 0.25);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 2px 0;
+            padding: 0;
+            gap: 0; /* إزالة أي فراغ بين الإعلانات والزر */
         }
 
         /* ================= حاوية الإعلان العلوي ================= */
         .ad-slot-top {
             width: 100%;
+            height: 55px; /* ارتفاع ثابت للإعلان */
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            background: #111;
-            padding: 2px 4px;
-            flex: 1;
-            min-height: 44px;
-            max-height: 52px;
+            background: #000;
             position: relative;
         }
 
         /* ================= الزر الأحمر في المنتصف ================= */
         .cta-middle {
             width: 100%;
+            height: 50px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -60,12 +60,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 82%;
-            max-width: 260px;
-            height: 44px;
+            width: 75%;
+            max-width: 250px;
+            height: 40px;
             background: linear-gradient(90deg, #ff2a4b 0%, #ff5e3a 100%);
             color: #fff;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 900;
             border-radius: 50px;
             text-decoration: none;
@@ -84,19 +84,16 @@
         /* ================= حاوية الإعلان السفلي ================= */
         .ad-slot-bottom {
             width: 100%;
+            height: 55px; /* ارتفاع ثابت للإعلان */
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            background: #111;
-            padding: 2px 4px;
-            flex: 1;
-            min-height: 44px;
-            max-height: 52px;
+            background: #000;
             position: relative;
         }
 
-        /* ضبط أي عنصر يحقنه السكربت داخل الحاويات */
+        /* ضبط أي إعلان يحقنه السكربت داخل الحاويات فقط */
         .ad-slot-top iframe,
         .ad-slot-bottom iframe,
         .ad-slot-top ins,
@@ -108,13 +105,21 @@
         .ad-slot-top div,
         .ad-slot-bottom div {
             max-width: 100% !important;
-            max-height: 48px !important;
-            display: block;
+            max-height: 55px !important;
+            height: 55px !important;
+            width: 320px !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            margin: 0 auto !important;
         }
 
-        /* إخفاء أي عناصر ضخمة يحقنها السكربت خارج الحاوية */
-        body > iframe:not(.ad-slot-top iframe):not(.ad-slot-bottom iframe) {
+        /* إخفاء أي إعلان يخرج عن الحاويات (مثل popunder أو overlay أسود) */
+        body > div:not(.ad-strip-wrapper),
+        body > iframe {
             display: none !important;
+            height: 0 !important;
+            visibility: hidden !important;
         }
     </style>
 </head>
@@ -122,22 +127,12 @@
 
     <div class="ad-strip-wrapper">
 
-        <!-- ================= الإعلان العلوي (فوق الزر) ================= -->
+        <!-- ================= الإعلان العلوي ================= -->
         <div class="ad-slot-top" id="adSlotTop">
-            <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
-            
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
         </div>
 
-        <!-- ================= الزر الأحمر (Direct Link / Popunder) ================= -->
+        <!-- ================= الزر الأحمر ================= -->
         <div class="cta-middle">
             <a href="YOUR_ADSTERRA_DIRECT_LINK_HERE" 
                target="_blank" 
@@ -147,39 +142,20 @@
             </a>
         </div>
 
-        <!-- ================= الإعلان السفلي (تحت الزر) ================= -->
+        <!-- ================= الإعلان السفلي ================= -->
         <div class="ad-slot-bottom" id="adSlotBottom">
-<script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
-            
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
         </div>
 
     </div>
 
     <script>
-        // ===== مراقبة الضغط على الزر =====
         document.querySelector('.cta-btn').addEventListener('click', function() {
             if (window.parent && window.parent !== window) {
                 window.parent.postMessage('ad_cta_clicked', '*');
             }
         });
-
-        // ===== (اختياري) Auto-refresh للإعلانات كل 60 ثانية =====
-        // ⚠️ شبكات مثل Adsterra تمنع أقل من 60 ثانية
-        /*
-        setInterval(function() {
-            window.location.reload();
-        }, 60000);
-        */
     </script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
+
 </body>
 </html>
