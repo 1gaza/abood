@@ -29,63 +29,77 @@
             padding: 0;
             gap: 0; /* إزالة أي فراغ بين الإعلانات والزر */
         }
-/* حاوية الإعلان العلوي */
-.ad-slot-top {
-    width: 100%;
-    height: 45px; /* كان 55، صغرناه عشان يتناسب مع 135 */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: #000;
-    padding: 0 5px;
-}
 
-/* حاوية الزر الأحمر */
-.cta-middle {
-    width: 100%;
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #0c0c0c;
-    flex-shrink: 0;
-}
+        /* حاوية الإعلان العلوي */
+        .ad-slot-top {
+            width: 100%;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+            padding: 0 5px;
+        }
 
-.cta-btn {
-    width: 70%;
-    max-width: 220px;
-    height: 38px;
-    font-size: 16px;
-    /* باقي الخصائص زي ما هي */
-}
+        /* حاوية الزر الأحمر */
+        .cta-middle {
+            width: 100%;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0c0c0c;
+            flex-shrink: 0;
+        }
 
-/* حاوية الإعلان السفلي */
-.ad-slot-bottom {
-    width: 100%;
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: #000;
-    padding: 0 5px;
-}
+        .cta-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 70%;
+            max-width: 220px;
+            height: 38px;
+            background: linear-gradient(90deg, #ff2a4b 0%, #ff5e3a 100%);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(255, 42, 75, 0.45);
+            cursor: pointer;
+            animation: pulseBtn 1.8s infinite;
+        }
 
-/* ضبط الإعلانات المحقونة عشان ما تتقطع */
-.ad-slot-top iframe,
-.ad-slot-bottom iframe,
-.ad-slot-top img,
-.ad-slot-bottom img,
-.ad-slot-top div,
-.ad-slot-bottom div {
-    max-height: 45px !important;
-    height: 45px !important;
-    width: 100% !important;
-    object-fit: contain !important;
-}
-        
-            
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(255, 42, 75, 0.45); }
+            50% { transform: scale(1.04); box-shadow: 0 4px 22px rgba(255, 42, 75, 0.85); }
+        }
+
+        /* حاوية الإعلان السفلي */
+        .ad-slot-bottom {
+            width: 100%;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+            padding: 0 5px;
+        }
+
+        /* ضبط الإعلانات المحقونة عشان ما تتقطع */
+        .ad-slot-top iframe,
+        .ad-slot-bottom iframe,
+        .ad-slot-top img,
+        .ad-slot-bottom img,
+        .ad-slot-top div,
+        .ad-slot-bottom div {
+            max-height: 45px !important;
+            height: 45px !important;
+            width: 100% !important;
+            object-fit: contain !important;
+        }
     </style>
 </head>
 <body>
@@ -94,82 +108,80 @@
 
         <!-- ================= الإعلان العلوي ================= -->
         <div class="ad-slot-top" id="adSlotTop">
-        <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
             <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
+              atOptions = {
+                'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
             <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
-            
+              atOptions = {
+                'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
+            <script>
+              atOptions = {
+                'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
         </div>
 
         <!-- ================= الزر الأحمر ================= -->
         <div class="cta-middle">
             <a href="https://budgetezy.org/4/c3c5d59c303157bffe6927bdb369984e" 
-   target="_blank" 
-   rel="noopener noreferrer" 
-   class="cta-btn">
-    اضغط هنا
-</a>
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="cta-btn">
+                اضغط هنا
+            </a>
         </div>
 
         <!-- ================= الإعلان السفلي ================= -->
         <div class="ad-slot-bottom" id="adSlotBottom">
-    <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
             <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
+              atOptions = {
+                'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
             <script>
-  atOptions = {
-    'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
-            
+              atOptions = {
+                'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
+            <script>
+              atOptions = {
+                'key' : 'a8d173e4aff64a0e297e319bd5e6c575',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/a8d173e4aff64a0e297e319bd5e6c575"></script>
         </div>
 
     </div>
