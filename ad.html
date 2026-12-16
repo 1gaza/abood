@@ -29,98 +29,63 @@
             padding: 0;
             gap: 0; /* إزالة أي فراغ بين الإعلانات والزر */
         }
+/* حاوية الإعلان العلوي */
+.ad-slot-top {
+    width: 100%;
+    height: 45px; /* كان 55، صغرناه عشان يتناسب مع 135 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+    padding: 0 5px;
+}
 
-        /* ================= حاوية الإعلان العلوي ================= */
-        .ad-slot-top {
-            width: 100%;
-            height: 55px; /* ارتفاع ثابت للإعلان */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            background: #000;
-            position: relative;
-        }
+/* حاوية الزر الأحمر */
+.cta-middle {
+    width: 100%;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0c0c0c;
+    flex-shrink: 0;
+}
 
-        /* ================= الزر الأحمر في المنتصف ================= */
-        .cta-middle {
-            width: 100%;
-            height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #0c0c0c;
-            padding: 2px 10px;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 20;
-        }
+.cta-btn {
+    width: 70%;
+    max-width: 220px;
+    height: 38px;
+    font-size: 16px;
+    /* باقي الخصائص زي ما هي */
+}
 
-        .cta-btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 75%;
-            max-width: 250px;
-            height: 40px;
-            background: linear-gradient(90deg, #ff2a4b 0%, #ff5e3a 100%);
-            color: #fff;
-            font-size: 18px;
-            font-weight: 900;
-            border-radius: 50px;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(255, 42, 75, 0.45);
-            position: relative;
-            z-index: 9999;
-            cursor: pointer;
-            animation: pulseBtn 1.8s infinite;
-        }
+/* حاوية الإعلان السفلي */
+.ad-slot-bottom {
+    width: 100%;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+    padding: 0 5px;
+}
 
-        @keyframes pulseBtn {
-            0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(255, 42, 75, 0.45); }
-            50% { transform: scale(1.03); box-shadow: 0 4px 22px rgba(255, 42, 75, 0.85); }
-        }
-
-        /* ================= حاوية الإعلان السفلي ================= */
-        .ad-slot-bottom {
-            width: 100%;
-            height: 55px; /* ارتفاع ثابت للإعلان */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            background: #000;
-            position: relative;
-        }
-
-        /* ضبط أي إعلان يحقنه السكربت داخل الحاويات فقط */
-        .ad-slot-top iframe,
-        .ad-slot-bottom iframe,
-        .ad-slot-top ins,
-        .ad-slot-bottom ins,
-        .ad-slot-top img,
-        .ad-slot-bottom img,
-        .ad-slot-top a,
-        .ad-slot-bottom a,
-        .ad-slot-top div,
-        .ad-slot-bottom div {
-            max-width: 100% !important;
-            max-height: 55px !important;
-            height: 55px !important;
-            width: 320px !important;
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            margin: 0 auto !important;
-        }
-
-        /* إخفاء أي إعلان يخرج عن الحاويات (مثل popunder أو overlay أسود) */
-        body > div:not(.ad-strip-wrapper),
-        body > iframe {
-            display: none !important;
-            height: 0 !important;
-            visibility: hidden !important;
-        }
+/* ضبط الإعلانات المحقونة عشان ما تتقطع */
+.ad-slot-top iframe,
+.ad-slot-bottom iframe,
+.ad-slot-top img,
+.ad-slot-bottom img,
+.ad-slot-top div,
+.ad-slot-bottom div {
+    max-height: 45px !important;
+    height: 45px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+}
+        
+            
     </style>
 </head>
 <body>
